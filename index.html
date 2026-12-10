@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sản phẩm AI Hương</title>
+<meta name="claude:search" content="Trang giới thiệu kho sản phẩm AI đã làm xong, dạng portfolio cá nhân. Người xem lọc theo nhóm, tìm theo tên và bấm vào từng thẻ để mở app dùng thử. Nền sáng tím nhạt, thẻ trắng bo góc, số liệu tổng quan ở đầu trang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: thân thiện, tự tin, như trang hồ sơ của người làm sản phẩm
+   IDEA: một "kệ trưng bày" sản phẩm, mỗi app là một thẻ bấm vào dùng thử
+   PICTURE: thẻ chân dung với chữ cái đầu + các huy hiệu nhóm sản phẩm
+   COLOUR and TYPE: trắng + tím #7c3aed làm nhấn, chữ mực #1e1b3a; Be Vietnam Pro
+   LAYOUT: thanh đầu, hero 2 cột, 3 ô số liệu, bộ lọc, lưới thẻ, chân trang */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaff,#12101c);--soft:light-dark(#f3efff,#1c1830);--card:light-dark(#fff,#1a1729);--ink:light-dark(#1e1b3a,#efeaff);--mute:light-dark(#5d5873,#a9a3c2);--line:light-dark(#e6e1f5,#2e2945);--ac:light-dark(#7c3aed,#a78bfa);--dark:light-dark(#221a45,#efeaff);--on:light-dark(#fff,#1a1530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--card);cursor:pointer;font:inherit;font-weight:700;color:var(--ink)}
+.btn.pri{background:var(--dark);color:var(--on);border-color:transparent}
+.btn:focus-visible,input:focus-visible,.chip:focus-visible,.card:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--dark);display:grid;place-items:center;color:var(--on);font-style:normal;font-size:15px}
+.logo b{color:var(--ac)}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#top"><i>✦</i><span>Sản phẩm AI <b>Hương</b></span></a>
+  <a class="btn pri" href="#du-an">Xem dự án</a>
+</div></header>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--soft),var(--bg));padding:clamp(32px,6vw,72px) 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:600;font-size:15px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.hero h1{font-size:clamp(34px,5.5vw,52px);font-weight:800;margin:18px 0 14px}
+.hero h1 span{color:var(--ac)}
+.lead{color:var(--mute);font-size:17px;max-width:34em;margin:0 0 24px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.stat b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800}
+.stat small{color:var(--mute);font-size:14px}
+.new{font-size:15px;color:var(--mute);margin:0 0 14px}.new b{color:var(--ink)}
+.photo{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#ede7ff,#c9b8ff 60%,#9b7bf5);box-shadow:0 24px 60px -24px #5b3ab0aa;display:grid;place-items:center}
+.photo .ini{font-size:clamp(96px,14vw,150px);font-weight:800;color:#fff;text-shadow:0 8px 30px #3b1f8a55}
+.photo .nm{position:absolute;left:16px;right:16px;bottom:16px;background:#ffffffe6;color:#1e1b3a;border-radius:14px;padding:12px 16px}
+.photo .nm b{display:block;font-size:18px}.photo .nm small{color:#5d5873}
+.photo label{position:absolute;top:12px;right:12px;background:#ffffffd9;color:#1e1b3a;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.photo{max-width:340px;aspect-ratio:1}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="tag">Kho sản phẩm AI đã làm xong</span>
+    <h1>Sản phẩm AI <span>Hương</span></h1>
+    <p class="lead">Những app tôi tự làm cùng AI Agent cho gia đình, cho các con học tập, cho công việc ở xưởng và cho việc học tiếng Hàn. Bấm vào từng dự án để dùng thử.</p>
+    <div class="stats">
+      <div class="stat"><b id="sTotal">0</b><small>dự án</small></div>
+      <div class="stat"><b id="sGroup">0</b><small>nhóm sản phẩm</small></div>
+      <div class="stat"><b id="sLive">0</b><small>dùng thử được ngay</small></div>
+    </div>
+    <p class="new">Mới cập nhật: <b id="nTitle"></b> · <span id="nDate"></span></p>
+    <a class="btn" id="nLink" href="#">Ấn thử ngay ↗</a>
+  </div>
+  <div class="photo" id="photo">
+    <span class="ini">H</span>
+    <label>Đổi ảnh<input type="file" accept="image/*" id="pick" hidden></label>
+    <div class="nm"><b>Hương</b><small>Làm app với AI Agent · Hà Nội</small></div>
+  </div>
+</div></section>
+
+<style>
+.tools{padding:36px 0 8px}
+.tools h2{font-size:clamp(26px,3.4vw,34px);font-weight:800;margin-bottom:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--dark);color:var(--on);border-color:transparent}
+.chip span{opacity:.6;margin-left:4px}
+#q{flex:1 1 220px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:0 18px;margin-bottom:14px;width:100%}
+</style>
+<section class="tools" id="du-an"><div class="wrap">
+  <h2>Tất cả dự án</h2>
+  <input id="q" type="search" placeholder="Tìm app theo tên…" aria-label="Tìm app">
+  <div class="bar" id="chips"></div>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;padding:20px 0 56px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px -18px #5b3ab088}
+.ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff}
+.card h3{font-size:18px;font-weight:700}
+.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);gap:8px}
+.go{font-weight:700;color:var(--ac);white-space:nowrap}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
+</style>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+<footer>© 2026 Sản phẩm AI Hương · Làm cùng Claude</footer>
+
+<script>
+{
+const U='https://claude.ai/artifact/';
+const G={
+ hoc:['Học tập cho con','#7c3aed'],
+ xuong:['Công việc ở xưởng','#0ea5e9'],
+ han:['Học tiếng Hàn','#ef4444'],
+ ai:['AI & năng suất','#f59e0b'],
+ dao:['Đào tạo nhân viên','#10b981'],
+ nha:['Gia đình','#ec4899']
+};
+const P=[
+ ['Thực đơn cả nhà','nha','Thực đơn 1 tuần cho cả nhà, chú trọng chất xơ và tăng đề kháng cho con.','JQ2XMjgwFbAqy7txYnQt2n','2026-12-10'],
+ ['Xem video, trồng hoa hướng dương','hoc','Bé xem video rồi làm theo từng bước trồng hoa hướng dương.','2Yb3P7hsrFBzEMs3Rp2udM','2026-12-10'],
+ ['Minh Ngọc ôn thi','hoc','Ôn Toán, Tiếng Việt, Tiếng Anh cho kỳ thi học kì 1.','BA19TkAqAhmMvP64qSrYpb','2026-12-10'],
+ ['Tiếng Anh lớp 3','hoc','Luyện từ vựng và mẫu câu Tiếng Anh lớp 3.','JQ6cGqKsiDTYEcPbfW2b4U','2026-12-10'],
+ ['Lượm đưa thư','hoc','Trò chơi học tập theo bài Lượm.','YPP3CZo2jS8oTL5JdueXM7','2026-12-10'],
+ ['Tiếng Việt lớp 1','hoc','Học vần, ghép chữ cho bé lớp 1.','LGfvB6a2yvF5FomTHzXmSA','2026-12-09'],
+ ['Toán Minh Châu','hoc','App luyện toán lớp 1 vui nhộn.','AdMhFVRznbrQCqZaj69YNr','2026-12-08'],
+ ['Ôn Tin học lớp 3','hoc','Câu hỏi ôn tập Tin học lớp 3.','SAV3xYfuWtCGnGxxCXNe2y','2026-12-08'],
+ ['Khôi Nguyên ôn thi','hoc','Bộ ôn thi cuối kỳ cho bé.','WamJLx4k61fKYGxeUB9JLi','2026-12-08'],
+ ['Ôn Công nghệ lớp 3','hoc','Ôn tập môn Công nghệ lớp 3.','RVFm7cN9uJabGWMa5LsJpT','2026-12-07'],
+ ['Diệu An học được gì','hoc','Theo dõi những gì con học được mỗi ngày.','3Wt5ZsDG2V69UTnUbm3ucc','2026-12-03'],
+ ['AutoK – Định giá xưởng','xuong','Bảng tính định giá dịch vụ của xưởng.','1B93g85U6Lhe9mSvCt1fc8','2026-12-10'],
+ ['Theo dõi chăm sóc khách hàng AutoK','xuong','Sổ khách: rửa xe, nội thất, phim 3M, PPF và lịch gọi lại.','TCjNzCHvYn18a37qkXcoBw','2026-12-09'],
+ ['Chấm công Autospapro','xuong','Chấm công nhân viên xưởng nhanh gọn.','PrMCLHuxGmSYKC5511RFBp','2026-12-08'],
+ ['AutoSpaPro – Việc mỗi ngày','xuong','Danh sách việc cần làm mỗi ngày ở xưởng.','8zc6NMWtUDPAuQEKZs1kGx','2026-12-05'],
+ ['Giá đông lạnh','xuong','Tra cứu bảng giá hàng đông lạnh.','QgRzDQF5k3QpadeCq6Trvv','2026-12-04'],
+ ['So sánh báo giá đông lạnh','xuong','Bảng so sánh báo giá các nhà cung cấp.','F6wrLxTw7rbfPPxbQoVbQK','2026-12-04'],
+ ['Chào & giới thiệu bản thân','han','Luyện câu chào và tự giới thiệu bằng tiếng Hàn.','1AELt6MpLVrNj6mFcAeJEF','2026-12-08'],
+ ['Phỏng vấn công ty Hàn','han','Câu hỏi và câu trả lời mẫu khi phỏng vấn công ty Hàn.','5LgMYMoVg6tLUg9nshHPFC','2026-12-07'],
+ ['Tiếng Hàn đi làm','han','Mẫu câu tiếng Hàn dùng ở nơi làm việc.','ExmwZixkK1R9dCCizsfQpw','2026-12-03'],
+ ['Học tiếng Hàn (bản chạm)','han','Thẻ học chạm để lật, học Hangul và từ vựng.','P49j17EDU6VZ3rysmtc2Em','2026-12-02'],
+ ['Agent toàn năng','ai','Tổng đài chuyển việc đến đúng ô chat dự án.','DBHsr4MRw5yk5VkBiKJYqZ','2026-12-06'],
+ ['Bộ câu lệnh xây hệ thống với Claude','ai','Bộ câu lệnh mẫu để dựng hệ thống làm việc với Claude.','Co3n2q7tN8aUComL5Ci915','2026-12-08'],
+ ['Bảng phân loại câu lệnh','ai','Phân loại câu lệnh theo mục đích sử dụng.','MCYh2AKNNCtZBqz1i4vcfR','2026-12-04'],
+ ['Kho ý tưởng app','ai','Nơi gom ý tưởng app sẽ làm tiếp.','1W3WqCBwU74mrySLRTWJyf','2026-12-03'],
+ ['Quản lý câu lệnh hàng ngày','ai','Lưu và sắp xếp câu lệnh dùng hằng ngày.','2E2tBuAR5GvxZnvNafgM3R','2026-12-03'],
+ ['Cẩm nang làm chủ Claude cho người đi làm','ai','Hướng dẫn dùng Claude cho dân văn phòng.','Qd3RDTDLeCHnxrJKZpJJKh','2026-12-02'],
+ ['Đào tạo ngày đầu','dao','Chương trình đào tạo nhân viên ngày đầu đi làm.','1ZgH9J8ZhbbQjPtoBKe17y','2026-12-08'],
+ ['Bài 1 An toàn lao động','dao','Bài học tương tác về an toàn lao động.','B9u2dDEHjKWmHfGTmNTBbM','2026-12-02'],
+ ['Kỹ năng xử lý tình huống an toàn lao động','dao','20% kiến thức cốt lõi để xử lý tình huống.','6cnfLDBuH4iK5zVZSU1pe9','2026-12-02']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=d=>d.split('-').reverse().join('/');
+const $=id=>document.getElementById(id);
+$('sTotal').textContent=P.length;
+$('sGroup').textContent=Object.keys(G).length;
+$('sLive').textContent=P.length;
+const latest=[...P].sort((a,b)=>b[4].localeCompare(a[4]))[0];
+$('nTitle').textContent=latest[0];$('nDate').textContent=fd(latest[4]);$('nLink').href=U+latest[3];$('nLink').target='_blank';
+let cur='all';
+const chips=()=>{$('chips').innerHTML=[['all','Tất cả',P.length],...Object.entries(G).map(([k,v])=>[k,v[0],P.filter(p=>p[1]===k).length])]
+ .map(([k,n,c])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${esc(n)}<span>${c}</span></button>`).join('')};
+const draw=()=>{const q=$('q').value.trim().toLowerCase();
+ const L=P.filter(p=>(cur==='all'||p[1]===cur)&&(!q||(p[0]+' '+p[2]).toLowerCase().includes(q)));
+ $('grid').innerHTML=L.length?L.map(p=>{const g=G[p[1]];return `<a class="card" href="${U+p[3]}" target="_blank" rel="noopener">
+  <div class="ic" style="background:${g[1]}">${esc(p[0].charAt(0))}</div>
+  <h3>${esc(p[0])}</h3><p>${esc(p[2])}</p>
+  <div class="meta"><span>${esc(g[0])} · ${fd(p[4])}</span><span class="go">Dùng thử ↗</span></div></a>`}).join('')
+  :'<div class="empty">Chưa có app nào khớp. Thử từ khác nhé.</div>'};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;chips();draw()});
+$('q').addEventListener('input',draw);
+const setImg=src=>{let i=$('photo').querySelector('img');if(!i){i=document.createElement('img');i.alt='Ảnh Hương';$('photo').prepend(i)}i.src=src};
+try{const s=localStorage.getItem('avatar');if(s)setImg(s)}catch(e){}
+$('pick').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{setImg(r.result);try{localStorage.setItem('avatar',r.result)}catch(e){}};r.readAsDataURL(f)});
+chips();draw();
+}
+</script>
+</body>
+</html>
