@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sản phẩm AI Hương</title>
+<title>Sản phẩm AI Ngọc Hường</title>
 <meta name="claude:search" content="Trang giới thiệu kho sản phẩm AI đã làm xong, dạng portfolio cá nhân. Người xem lọc theo nhóm, tìm theo tên và bấm vào từng thẻ để mở app dùng thử. Nền sáng tím nhạt, thẻ trắng bo góc, số liệu tổng quan ở đầu trang.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .logo b{color:var(--ac)}
 </style>
 <header><div class="wrap">
-  <a class="logo" href="#top"><i>✦</i><span>Sản phẩm AI <b>Hương</b></span></a>
+  <a class="logo" href="#top"><i>✦</i><span>Sản phẩm AI <b>Ngọc Hường</b></span></a>
   <a class="btn pri" href="#du-an">Xem dự án</a>
 </div></header>
 
@@ -65,7 +65,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 <section class="hero" id="top"><div class="wrap">
   <div>
     <span class="tag">Kho sản phẩm AI đã làm xong</span>
-    <h1>Sản phẩm AI <span>Hương</span></h1>
+    <h1>Sản phẩm AI <span>Ngọc Hường</span></h1>
     <p class="lead">Những app tôi tự làm cùng AI Agent cho gia đình, cho các con học tập, cho công việc ở xưởng và cho việc học tiếng Hàn. Bấm vào từng dự án để dùng thử.</p>
     <div class="stats">
       <div class="stat"><b id="sTotal">0</b><small>dự án</small></div>
@@ -78,7 +78,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
   <div class="photo" id="photo">
     <span class="ini">H</span>
     <label>Đổi ảnh<input type="file" accept="image/*" id="pick" hidden></label>
-    <div class="nm"><b>Hương</b><small>Làm app với AI Agent · Hà Nội</small></div>
+    <div class="nm"><b>Ngọc Hường</b><small>Làm app với AI Agent · Hà Nội</small></div>
   </div>
 </div></section>
 
@@ -110,7 +110,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
 </style>
 <main class="wrap"><div class="grid" id="grid"></div></main>
-<footer>© 2026 Sản phẩm AI Hương · Làm cùng Claude</footer>
+<footer>© 2026 Sản phẩm AI Ngọc Hường · Làm cùng Claude</footer>
 
 <script>
 {
@@ -175,7 +175,7 @@ const draw=()=>{const q=$('q').value.trim().toLowerCase();
   :'<div class="empty">Chưa có app nào khớp. Thử từ khác nhé.</div>'};
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;chips();draw()});
 $('q').addEventListener('input',draw);
-const setImg=src=>{let i=$('photo').querySelector('img');if(!i){i=document.createElement('img');i.alt='Ảnh Hương';$('photo').prepend(i)}i.src=src};
+const setImg=src=>{let i=$('photo').querySelector('img');if(!i){i=document.createElement('img');i.alt='Ảnh Ngọc Hường';$('photo').prepend(i)}i.src=src};
 try{const s=localStorage.getItem('avatar');if(s)setImg(s)}catch(e){}
 $('pick').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{setImg(r.result);try{localStorage.setItem('avatar',r.result)}catch(e){}};r.readAsDataURL(f)});
 chips();draw();
