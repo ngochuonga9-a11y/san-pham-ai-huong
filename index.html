@@ -64,13 +64,13 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 </style>
 <section class="hero" id="top"><div class="wrap">
   <div>
-    <span class="tag">Kho sản phẩm AI đã làm xong</span>
+    <span class="tag">Kho sản phẩm AI của tôi</span>
     <h1>Sản phẩm AI <span>Ngọc Hường</span></h1>
     <p class="lead">Những app tôi tự làm cùng AI Agent cho gia đình, cho các con học tập, cho công việc ở xưởng và cho việc học tiếng Hàn. Bấm vào từng dự án để dùng thử.</p>
     <div class="stats">
       <div class="stat"><b id="sTotal">0</b><small>dự án</small></div>
       <div class="stat"><b id="sGroup">0</b><small>nhóm sản phẩm</small></div>
-      <div class="stat"><b id="sLive">0</b><small>dùng thử được ngay</small></div>
+      <div class="stat"><b id="sLive">0</b><small>đã hoàn thành</small></div>
     </div>
     <p class="new">Mới cập nhật: <b id="nTitle"></b> · <span id="nDate"></span></p>
     <a class="btn" id="nLink" href="#">Ấn thử ngay ↗</a>
@@ -105,6 +105,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .card h3{font-size:18px;font-weight:700}
 .card p{margin:0;color:var(--mute);font-size:15px;flex:1}
 .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);gap:8px}
+.st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;align-self:flex-start}.st.xong{background:#dcfce7;color:#166534}.st.dang{background:#fef3c7;color:#92400e}
 .go{font-weight:700;color:var(--ac);white-space:nowrap}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px;text-align:center}
@@ -124,43 +125,43 @@ const G={
  nha:['Gia đình','#ec4899']
 };
 const P=[
- ['Thực đơn cả nhà','nha','Thực đơn 1 tuần cho cả nhà, chú trọng chất xơ và tăng đề kháng cho con.','JQ2XMjgwFbAqy7txYnQt2n','2026-12-10'],
- ['Xem video, trồng hoa hướng dương','hoc','Bé xem video rồi làm theo từng bước trồng hoa hướng dương.','2Yb3P7hsrFBzEMs3Rp2udM','2026-12-10'],
- ['Minh Ngọc ôn thi','hoc','Ôn Toán, Tiếng Việt, Tiếng Anh cho kỳ thi học kì 1.','BA19TkAqAhmMvP64qSrYpb','2026-12-10'],
- ['Tiếng Anh lớp 3','hoc','Luyện từ vựng và mẫu câu Tiếng Anh lớp 3.','JQ6cGqKsiDTYEcPbfW2b4U','2026-12-10'],
- ['Lượm đưa thư','hoc','Trò chơi học tập theo bài Lượm.','YPP3CZo2jS8oTL5JdueXM7','2026-12-10'],
- ['Tiếng Việt lớp 1','hoc','Học vần, ghép chữ cho bé lớp 1.','LGfvB6a2yvF5FomTHzXmSA','2026-12-09'],
- ['Toán Minh Châu','hoc','App luyện toán lớp 1 vui nhộn.','AdMhFVRznbrQCqZaj69YNr','2026-12-08'],
- ['Ôn Tin học lớp 3','hoc','Câu hỏi ôn tập Tin học lớp 3.','SAV3xYfuWtCGnGxxCXNe2y','2026-12-08'],
- ['Khôi Nguyên ôn thi','hoc','Bộ ôn thi cuối kỳ cho bé.','WamJLx4k61fKYGxeUB9JLi','2026-12-08'],
- ['Ôn Công nghệ lớp 3','hoc','Ôn tập môn Công nghệ lớp 3.','RVFm7cN9uJabGWMa5LsJpT','2026-12-07'],
- ['Diệu An học được gì','hoc','Theo dõi những gì con học được mỗi ngày.','3Wt5ZsDG2V69UTnUbm3ucc','2026-12-03'],
- ['AutoK – Định giá xưởng','xuong','Bảng tính định giá dịch vụ của xưởng.','1B93g85U6Lhe9mSvCt1fc8','2026-12-10'],
- ['Theo dõi chăm sóc khách hàng AutoK','xuong','Sổ khách: rửa xe, nội thất, phim 3M, PPF và lịch gọi lại.','TCjNzCHvYn18a37qkXcoBw','2026-12-09'],
- ['Chấm công Autospapro','xuong','Chấm công nhân viên xưởng nhanh gọn.','PrMCLHuxGmSYKC5511RFBp','2026-12-08'],
- ['AutoSpaPro – Việc mỗi ngày','xuong','Danh sách việc cần làm mỗi ngày ở xưởng.','8zc6NMWtUDPAuQEKZs1kGx','2026-12-05'],
- ['Giá đông lạnh','xuong','Tra cứu bảng giá hàng đông lạnh.','QgRzDQF5k3QpadeCq6Trvv','2026-12-04'],
- ['So sánh báo giá đông lạnh','xuong','Bảng so sánh báo giá các nhà cung cấp.','F6wrLxTw7rbfPPxbQoVbQK','2026-12-04'],
- ['Chào & giới thiệu bản thân','han','Luyện câu chào và tự giới thiệu bằng tiếng Hàn.','1AELt6MpLVrNj6mFcAeJEF','2026-12-08'],
- ['Phỏng vấn công ty Hàn','han','Câu hỏi và câu trả lời mẫu khi phỏng vấn công ty Hàn.','5LgMYMoVg6tLUg9nshHPFC','2026-12-07'],
- ['Tiếng Hàn đi làm','han','Mẫu câu tiếng Hàn dùng ở nơi làm việc.','ExmwZixkK1R9dCCizsfQpw','2026-12-03'],
- ['Học tiếng Hàn (bản chạm)','han','Thẻ học chạm để lật, học Hangul và từ vựng.','P49j17EDU6VZ3rysmtc2Em','2026-12-02'],
- ['Agent toàn năng','ai','Tổng đài chuyển việc đến đúng ô chat dự án.','DBHsr4MRw5yk5VkBiKJYqZ','2026-12-06'],
- ['Bộ câu lệnh xây hệ thống với Claude','ai','Bộ câu lệnh mẫu để dựng hệ thống làm việc với Claude.','Co3n2q7tN8aUComL5Ci915','2026-12-08'],
- ['Bảng phân loại câu lệnh','ai','Phân loại câu lệnh theo mục đích sử dụng.','MCYh2AKNNCtZBqz1i4vcfR','2026-12-04'],
- ['Kho ý tưởng app','ai','Nơi gom ý tưởng app sẽ làm tiếp.','1W3WqCBwU74mrySLRTWJyf','2026-12-03'],
- ['Quản lý câu lệnh hàng ngày','ai','Lưu và sắp xếp câu lệnh dùng hằng ngày.','2E2tBuAR5GvxZnvNafgM3R','2026-12-03'],
- ['Cẩm nang làm chủ Claude cho người đi làm','ai','Hướng dẫn dùng Claude cho dân văn phòng.','Qd3RDTDLeCHnxrJKZpJJKh','2026-12-02'],
- ['Đào tạo ngày đầu','dao','Chương trình đào tạo nhân viên ngày đầu đi làm.','1ZgH9J8ZhbbQjPtoBKe17y','2026-12-08'],
- ['Bài 1 An toàn lao động','dao','Bài học tương tác về an toàn lao động.','B9u2dDEHjKWmHfGTmNTBbM','2026-12-02'],
- ['Kỹ năng xử lý tình huống an toàn lao động','dao','20% kiến thức cốt lõi để xử lý tình huống.','6cnfLDBuH4iK5zVZSU1pe9','2026-12-02']
+ ['Thực đơn cả nhà','nha','Thực đơn 1 tuần cho cả nhà, chú trọng chất xơ và tăng đề kháng cho con.','JQ2XMjgwFbAqy7txYnQt2n','2026-12-10','dang'],
+ ['Xem video, trồng hoa hướng dương','hoc','Bé xem video rồi làm theo từng bước trồng hoa hướng dương.','2Yb3P7hsrFBzEMs3Rp2udM','2026-12-10','dang'],
+ ['Minh Ngọc ôn thi','hoc','Ôn Toán, Tiếng Việt, Tiếng Anh cho kỳ thi học kì 1.','BA19TkAqAhmMvP64qSrYpb','2026-12-10','dang'],
+ ['Tiếng Anh lớp 3','hoc','Luyện từ vựng và mẫu câu Tiếng Anh lớp 3.','JQ6cGqKsiDTYEcPbfW2b4U','2026-12-10','dang'],
+ ['Lượm đưa thư','hoc','Trò chơi học tập theo bài Lượm.','YPP3CZo2jS8oTL5JdueXM7','2026-12-10','dang'],
+ ['Tiếng Việt lớp 1','hoc','Học vần, ghép chữ cho bé lớp 1.','LGfvB6a2yvF5FomTHzXmSA','2026-12-09','dang'],
+ ['Toán Minh Châu','hoc','App luyện toán lớp 1 vui nhộn.','AdMhFVRznbrQCqZaj69YNr','2026-12-08','dang'],
+ ['Ôn Tin học lớp 3','hoc','Câu hỏi ôn tập Tin học lớp 3.','SAV3xYfuWtCGnGxxCXNe2y','2026-12-08','dang'],
+ ['Khôi Nguyên ôn thi','hoc','Bộ ôn thi cuối kỳ cho bé.','WamJLx4k61fKYGxeUB9JLi','2026-12-08','dang'],
+ ['Ôn Công nghệ lớp 3','hoc','Ôn tập môn Công nghệ lớp 3.','RVFm7cN9uJabGWMa5LsJpT','2026-12-07','dang'],
+ ['Diệu An học được gì','hoc','Theo dõi những gì con học được mỗi ngày.','3Wt5ZsDG2V69UTnUbm3ucc','2026-12-03','dang'],
+ ['AutoK – Định giá xưởng','xuong','Bảng tính định giá dịch vụ của xưởng.','1B93g85U6Lhe9mSvCt1fc8','2026-12-10','dang'],
+ ['Theo dõi chăm sóc khách hàng AutoK','xuong','Sổ khách: rửa xe, nội thất, phim 3M, PPF và lịch gọi lại.','TCjNzCHvYn18a37qkXcoBw','2026-12-09','dang'],
+ ['Chấm công Autospapro','xuong','Chấm công nhân viên xưởng nhanh gọn.','PrMCLHuxGmSYKC5511RFBp','2026-12-08','dang'],
+ ['AutoSpaPro – Việc mỗi ngày','xuong','Danh sách việc cần làm mỗi ngày ở xưởng.','8zc6NMWtUDPAuQEKZs1kGx','2026-12-05','dang'],
+ ['Giá đông lạnh','xuong','Tra cứu bảng giá hàng đông lạnh.','QgRzDQF5k3QpadeCq6Trvv','2026-12-04','dang'],
+ ['So sánh báo giá đông lạnh','xuong','Bảng so sánh báo giá các nhà cung cấp.','F6wrLxTw7rbfPPxbQoVbQK','2026-12-04','dang'],
+ ['Chào & giới thiệu bản thân','han','Luyện câu chào và tự giới thiệu bằng tiếng Hàn.','1AELt6MpLVrNj6mFcAeJEF','2026-12-08','dang'],
+ ['Phỏng vấn công ty Hàn','han','Câu hỏi và câu trả lời mẫu khi phỏng vấn công ty Hàn.','5LgMYMoVg6tLUg9nshHPFC','2026-12-07','dang'],
+ ['Tiếng Hàn đi làm','han','Mẫu câu tiếng Hàn dùng ở nơi làm việc.','ExmwZixkK1R9dCCizsfQpw','2026-12-03','dang'],
+ ['Học tiếng Hàn (bản chạm)','han','Thẻ học chạm để lật, học Hangul và từ vựng.','P49j17EDU6VZ3rysmtc2Em','2026-12-02','dang'],
+ ['Agent toàn năng','ai','Tổng đài chuyển việc đến đúng ô chat dự án.','DBHsr4MRw5yk5VkBiKJYqZ','2026-12-06','dang'],
+ ['Bộ câu lệnh xây hệ thống với Claude','ai','Bộ câu lệnh mẫu để dựng hệ thống làm việc với Claude.','Co3n2q7tN8aUComL5Ci915','2026-12-08','dang'],
+ ['Bảng phân loại câu lệnh','ai','Phân loại câu lệnh theo mục đích sử dụng.','MCYh2AKNNCtZBqz1i4vcfR','2026-12-04','dang'],
+ ['Kho ý tưởng app','ai','Nơi gom ý tưởng app sẽ làm tiếp.','1W3WqCBwU74mrySLRTWJyf','2026-12-03','dang'],
+ ['Quản lý câu lệnh hàng ngày','ai','Lưu và sắp xếp câu lệnh dùng hằng ngày.','2E2tBuAR5GvxZnvNafgM3R','2026-12-03','dang'],
+ ['Cẩm nang làm chủ Claude cho người đi làm','ai','Hướng dẫn dùng Claude cho dân văn phòng.','Qd3RDTDLeCHnxrJKZpJJKh','2026-12-02','dang'],
+ ['Đào tạo ngày đầu','dao','Chương trình đào tạo nhân viên ngày đầu đi làm.','1ZgH9J8ZhbbQjPtoBKe17y','2026-12-08','dang'],
+ ['Bài 1 An toàn lao động','dao','Bài học tương tác về an toàn lao động.','B9u2dDEHjKWmHfGTmNTBbM','2026-12-02','dang'],
+ ['Kỹ năng xử lý tình huống an toàn lao động','dao','20% kiến thức cốt lõi để xử lý tình huống.','6cnfLDBuH4iK5zVZSU1pe9','2026-12-02','dang']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fd=d=>d.split('-').reverse().join('/');
 const $=id=>document.getElementById(id);
 $('sTotal').textContent=P.length;
 $('sGroup').textContent=Object.keys(G).length;
-$('sLive').textContent=P.length;
+$('sLive').textContent=P.filter(p=>p[5]==='xong').length;
 const latest=[...P].sort((a,b)=>b[4].localeCompare(a[4]))[0];
 $('nTitle').textContent=latest[0];$('nDate').textContent=fd(latest[4]);$('nLink').href=U+latest[3];$('nLink').target='_blank';
 let cur='all';
@@ -170,7 +171,7 @@ const draw=()=>{const q=$('q').value.trim().toLowerCase();
  const L=P.filter(p=>(cur==='all'||p[1]===cur)&&(!q||(p[0]+' '+p[2]).toLowerCase().includes(q)));
  $('grid').innerHTML=L.length?L.map(p=>{const g=G[p[1]];return `<a class="card" href="${U+p[3]}" target="_blank" rel="noopener">
   <div class="ic" style="background:${g[1]}">${esc(p[0].charAt(0))}</div>
-  <h3>${esc(p[0])}</h3><p>${esc(p[2])}</p>
+  <h3>${esc(p[0])}</h3><span class="st ${p[5]==='xong'?'xong':'dang'}">${p[5]==='xong'?'✓ Đã hoàn thành':'Đang hoàn thiện'}</span><p>${esc(p[2])}</p>
   <div class="meta"><span>${esc(g[0])} · ${fd(p[4])}</span><span class="go">Dùng thử ↗</span></div></a>`}).join('')
   :'<div class="empty">Chưa có app nào khớp. Thử từ khác nhé.</div>'};
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;chips();draw()});
