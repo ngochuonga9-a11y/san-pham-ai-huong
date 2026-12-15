@@ -658,6 +658,8 @@ const sha=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder
 const normC=t=>t.toUpperCase().replace(/\s+/g,'').replace(/^TOAN(\d)/,'TOAN-$1').replace(/^HUONG(\d)/,'HUONG-$1');
 show('home');
 (async()=>{let ok=false;try{const h=localStorage.getItem(GK2);ok=!!h&&CODES.includes(h)}catch(e){}
+ if(!ok){try{const m=new URLSearchParams(location.search).get('ma');if(m){const h=await sha(normC(m));if(CODES.includes(h)){localStorage.setItem(GK2,h);ok=true}}}catch(e){}}
+ try{if(location.search)history.replaceState(null,'',location.pathname)}catch(e){}
  if(ok){if(!F.kids.length)openP();return}
  $('gate').hidden=false;$('gCode').focus();
  const go=async()=>{const c=normC($('gCode').value);if(!c)return;let h='';try{h=await sha(c)}catch(e){}
