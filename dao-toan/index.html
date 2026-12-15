@@ -194,6 +194,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .lvmsg{display:inline-block;margin:0 0 20px;padding:8px 16px;border-radius:99px;background:color-mix(in srgb,var(--vio) 14%,transparent);color:var(--vio);font-weight:800}
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
 .rgrid div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 8px}.rgrid b{display:block;font-size:28px;font-weight:800}.rgrid span{font-size:13px;color:var(--mut);font-weight:600}
+.rbt{display:grid;gap:12px;max-width:460px;margin:0 auto}.rbt .cta{width:100%}.rbt .btns .sec{flex:1 1 180px}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .sec{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:0 22px;min-height:56px;font-size:17px;font-weight:800}
 .cf{position:fixed;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.6s ease-in forwards;pointer-events:none;z-index:40}
@@ -205,7 +206,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
  <p class="big" id="rP"></p>
  <div class="lvmsg" id="rL" hidden></div>
  <div class="rgrid"><div><b id="rC">0</b><span>câu đúng</span></div><div><b id="rS">+0</b><span>sao nhận được</span></div><div><b id="rB">–</b><span>điểm cao nhất</span></div></div>
- <div class="btns"><button class="cta" id="again">Làm lại</button><button class="sec" id="back">Chọn bài khác</button></div>
+ <div class="rbt"><button class="cta" id="nextQ"><span id="nextTx">Đề tiếp theo</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="btns"><button class="sec" id="again"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5"/></svg>Làm lại đề này</button><button class="sec" id="back">Về trang chủ</button></div></div>
 </main>
 
 <style>
@@ -657,6 +658,7 @@ function result(){const k=K();k.quizzes++;if(Q.ok===10&&Q.n===10)k.perfect++;
  $('rP').innerHTML=`${esc(k.name)} làm đúng <b>${Q.ok}/${Q.n}</b> câu · ${esc(Q.title)}`;
  $('rL').hidden=!lm;$('rL').textContent=lm;
  $('rC').textContent=Q.ok;$('rS').textContent='+'+Q.ok;$('rB').textContent=Q.mode==='exam'?k.exam[k.grade]+'%':best==null?'–':best+'/10';
+ const nx=nextPlan();$('nextTx').textContent=nx.label;
  show('res');
  if(st>=2&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const cs=['#ffc83d','#ff5a4e','#5b3cc4','#1f8fff','#12a35f'];for(let i=0;i<60;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:${pick(cs)};animation-delay:${Math.random()*.8}s;animation-duration:${2+Math.random()*1.5}s`;document.body.append(e);setTimeout(()=>e.remove(),4000)}}
 }
@@ -724,7 +726,12 @@ $('exam').onclick=()=>{const k=K();start('exam',shuf(G[k.grade].t.map(t=>t.id)),
 $('hard').onclick=e=>{e.preventDefault();const k=K();k.hard=!k.hard;save();home()};
 $('schk').onclick=()=>{const q=Q.qs[Q.i];if(picked.length===q.items.length)answer(picked.map(i=>q.items[i]).join(' ; ')===q.ans)};
 $('next').onclick=next;$('quit').onclick=()=>show('home');
-$('again').onclick=()=>start(Q.mode,Q.ids,Q.title);$('back').onclick=()=>show('home');
+function nextPlan(){const k=K();
+ if(Q.mode==='topic'){const gr=TOP[Q.ids[0]].gr,list=G[gr].t,i=list.findIndex(t=>t.id===Q.ids[0]),nt=list[(i+1)%list.length];return{label:`Bài tiếp: ${nt.t}`,go:()=>start('topic',[nt.id],nt.t)}}
+ if(Q.mode==='review')return k.wrong.length?{label:`Ôn tiếp ${k.wrong.length} câu sai`,go:()=>start('review',[],'Ôn câu sai')}:{label:'Luyện tập hôm nay',go:()=>$('daily').click()};
+ return{label:Q.mode==='exam'?'Làm đề thi thử mới':'Làm đề mới',go:()=>start(Q.mode,Q.ids,Q.title)}}
+function redo(){Q={...Q,i:0,ok:0,qs:Q.qs.map(q=>({...q,opts:shuf([...q.opts]),items:q.items?shuf([...q.items]):q.items}))};show('quiz');ask()}
+$('nextQ').onclick=()=>nextPlan().go();$('again').onclick=redo;$('back').onclick=()=>show('home');
 $('say').onclick=()=>speak(sayTxt());
 $('kidBtn').onclick=openP;$('pCancel').onclick=closeP;
 $('ovP').onclick=e=>{if(e.target===$('ovP'))closeP()};
