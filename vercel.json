@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/tau", "destination": "/api/tau" },
+    { "source": "/tau-quan-ly", "destination": "/api/tau?op=admin" }
+  ]
+}
