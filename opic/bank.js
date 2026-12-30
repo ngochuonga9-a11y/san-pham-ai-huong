@@ -159,5 +159,5 @@ learning|IH|N|Bạn muốn tìm bạn luyện nói. Hãy tự giới thiệu và
 const NEW_Q=[],NEW_SAMPLE={};
 {const n={};for(const line of RAW.trim().split('\n')){const [t,level,c,vi,en,ko,sko,svi]=line.split('|');n[t]=(n[t]||0)+1;const id=t+'-v'+n[t];NEW_Q.push({id,topic:t,type:Q_TYPE[c],level,hint:Q_HINT[c],q:{vi,en,ko}});if(sko)NEW_SAMPLE[id]={ko:sko,vi:svi}}}
 {const keep=BANK.filter(q=>q.id==='intro-0'||(q.topic!=='intro'&&q.id===q.topic+'-6'));
-const all=TOPICS.flatMap(t=>[...keep,...NEW_Q].filter(q=>q.topic===t.id).sort((x,y)=>(y.id==='intro-0')-(x.id==='intro-0')||LEVELS.indexOf(x.level)-LEVELS.indexOf(y.level)));
+const all=TOPICS.flatMap(t=>[...keep,...NEW_Q,...EXTRA_Q.map(q=>({...q,type:Q_TYPE[q.y],hint:Q_HINT[q.y]}))].filter(q=>q.topic===t.id).sort((x,y)=>(y.id==='intro-0')-(x.id==='intro-0')||LEVELS.indexOf(x.level)-LEVELS.indexOf(y.level)));
 BANK.splice(0,BANK.length,...all)}
