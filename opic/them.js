@@ -46,3 +46,5 @@ function saveMine(t){const m=state.mine[detailId]=state.mine[detailId]||{};if(t.
 document.addEventListener('input',e=>{if(e.target.id==='mineText')saveMine(e.target.value);if(e.target.id==='voiceRate'){state.voice.rate=+e.target.value;$('#rateNow').textContent=state.voice.rate.toFixed(1)+'x';persist()}});
 document.addEventListener('change',e=>{if(e.target.id==='voiceName'){state.voice.name=e.target.value;persist()}});
 render();
+/* Danh sách giọng tới chậm: điền lại ô chọn khi trình duyệt tải xong */
+window.speechSynthesis?.addEventListener?.('voiceschanged',()=>{const s=$('#voiceName'),v=voicesOf(state.lang);if(s&&v.length)s.innerHTML=options(v.map(x=>[x.name,x.name]),state.voice.name||v[0].name)});
