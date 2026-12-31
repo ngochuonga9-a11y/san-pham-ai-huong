@@ -108,12 +108,29 @@ header .btn{white-space:nowrap;flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;padding:20px 0 56px}
 .card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px -18px #5b3ab088}
-.cover{position:relative;height:150px;margin:-18px -18px 4px;border-radius:20px 20px 0 0;overflow:hidden;display:grid;place-items:center}
-.cover::before,.cover::after{content:"";position:absolute;border-radius:50%;background:#ffffff26}
-.cover::before{width:180px;height:180px;right:-50px;top:-70px}.cover::after{width:120px;height:120px;left:-40px;bottom:-60px}
-.cover svg{width:72px;height:72px;position:relative;z-index:1;filter:drop-shadow(0 8px 14px #0003)}
-.cover .gl{position:absolute;left:14px;top:12px;z-index:1;background:#ffffffe0;color:#1e1b3a;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
-.card:hover .cover svg{transform:scale(1.08)}.cover svg{transition:transform .2s}
+.cover{position:relative;aspect-ratio:16/10;margin:-18px -18px 4px;overflow:hidden;color:#fff;container-type:inline-size;background:radial-gradient(circle at 85% 15%,color-mix(in srgb,var(--c) 85%,#fff) 0,transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,#0d0b1a),color-mix(in srgb,var(--c) 75%,#0d0b1a))}
+.cv-t{position:absolute;left:6cqw;top:7cqw;width:49cqw}
+.cv-t i{display:inline-block;font:700 3cqw/1 "Be Vietnam Pro",sans-serif;border:1px solid #ffffff59;background:#ffffff1f;border-radius:99px;padding:1.4cqw 2.4cqw;white-space:nowrap}
+.cv-t b{display:block;font-size:6.6cqw;line-height:1.2;font-weight:800;margin-top:3.4cqw;text-wrap:balance}
+.cv-t b.dai{font-size:5.4cqw}
+.may{position:absolute;right:6cqw;top:7cqw;width:34cqw;height:64cqw;background:#fff;color:#1e1b3a;border:1.4cqw solid #14112a;border-radius:5cqw;transform:rotate(4deg);box-shadow:0 4cqw 9cqw #0007;overflow:hidden;font-size:3.1cqw;line-height:1.3;transition:transform .25s}
+.card:hover .may{transform:rotate(0) translateY(-1cqw)}
+.may .th{background:var(--c);color:#fff;font-weight:700;padding:2.4cqw 2.4cqw 2cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.may .tb{padding:2.4cqw;display:grid;gap:1.7cqw}
+.may .big{text-align:center;font-size:7.4cqw;font-weight:800;line-height:1.2;padding:2cqw 0 1cqw}
+.may .big.chu{font-size:5cqw}
+.may .o{border:1px solid #ddd8ee;border-radius:1.8cqw;padding:1.4cqw 1.8cqw;font-weight:600}
+.may .o.d{background:color-mix(in srgb,var(--c) 16%,#fff);border-color:var(--c)}
+.may .h2{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;text-align:center}
+.may .v{display:flex;gap:1.5cqw;align-items:center;font-weight:600}
+.may .v::before{content:"";flex:none;width:3.2cqw;height:3.2cqw;border-radius:1cqw;border:.5cqw solid var(--c)}
+.may .v.d::before{background:var(--c)}
+.may .r{border-bottom:1px solid #ece8f7;padding-bottom:1.5cqw;font-weight:600}
+.may .r::after{content:"";display:block;height:1.3cqw;border-radius:9cqw;background:color-mix(in srgb,var(--c) 45%,#fff);margin-top:1cqw;width:var(--w)}
+.may .m{background:#f1eefa;border-radius:2cqw;padding:1.5cqw 1.8cqw;margin-right:3cqw}.may .m.d{background:var(--c);color:#fff;margin:0 0 0 3cqw}
+.may .lg{display:grid;grid-template-columns:repeat(5,1fr);gap:1cqw}.may .lg u{height:4.6cqw;border-radius:1cqw;background:#efecf8}.may .lg u.d{background:var(--c)}
+.may .hinh{font-size:14cqw;text-align:center;line-height:1.15;padding-top:1cqw}
+.may .cap{text-align:center;font-weight:700}
 .card{overflow:hidden}
 .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff}
 .card h3{font-size:18px;font-weight:700}
@@ -188,15 +205,6 @@ const P=[
  ['Bài 1 An toàn lao động','dao','Bài học tương tác về an toàn lao động.','B9u2dDEHjKWmHfGTmNTBbM','2026-12-02','dang'],
  ['Kỹ năng xử lý tình huống an toàn lao động','dao','20% kiến thức cốt lõi để xử lý tình huống.','6cnfLDBuH4iK5zVZSU1pe9','2026-12-02','dang']
 ];
-const IC={
- hoc:'<path d="M8 14l24-8 24 8-24 8z" fill="#fff"/><path d="M18 20v12c0 4 6 8 14 8s14-4 14-8V20l-14 5z" fill="#ffffffcc"/><path d="M52 16v14" stroke="#fff" stroke-width="3"/><circle cx="52" cy="32" r="3" fill="#fff"/>',
- xuong:'<path d="M10 38l5-12c1-3 3-4 6-4h22c3 0 5 1 6 4l5 12v8H10z" fill="#fff"/><path d="M17 28l3-6h24l3 6z" fill="#ffffff99"/><circle cx="20" cy="46" r="5" fill="#1e1b3a"/><circle cx="44" cy="46" r="5" fill="#1e1b3a"/><circle cx="20" cy="46" r="2" fill="#fff"/><circle cx="44" cy="46" r="2" fill="#fff"/>',
- han:'<rect x="8" y="10" width="48" height="40" rx="10" fill="#fff"/><text x="32" y="40" text-anchor="middle" font-size="26" font-weight="800" fill="#ef4444" font-family="sans-serif">한</text>',
- trung:'<rect x="8" y="10" width="48" height="40" rx="10" fill="#fff"/><text x="32" y="41" text-anchor="middle" font-size="28" font-weight="800" fill="#c62828" font-family="sans-serif">中</text>',
- ai:'<path d="M32 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#fff"/><path d="M50 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffffffcc"/>',
- dao:'<rect x="10" y="12" width="44" height="30" rx="4" fill="#fff"/><path d="M28 21l10 6-10 6z" fill="#10b981"/><path d="M24 50h16M32 42v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
- nha:'<path d="M10 30L32 12l22 18v20H10z" fill="#fff"/><path d="M27 50V38h10v12" fill="#ec4899"/><path d="M32 22c-3-4-9-1-6 4l6 5 6-5c3-5-3-8-6-4z" fill="#ec4899"/>'
-};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fd=d=>d.split('-').reverse().join('/');
 const $=id=>document.getElementById(id);
@@ -205,13 +213,81 @@ $('sGroup').textContent=Object.keys(G).length;
 $('sLive').textContent=P.filter(p=>p[5]==='xong').length;
 const latest=[...P].sort((a,b)=>b[4].localeCompare(a[4]))[0];
 $('nTitle').textContent=latest[0];$('nDate').textContent=fd(latest[4]);$('nLink').href=L2(latest[3]);$('nLink').target='_blank';
+/* Bìa minh hoạ riêng từng app: [kiểu, tiêu đề máy, nội dung...]
+   q=câu hỏi, l=danh sách việc, r=bảng, f=thẻ học, c=trò chuyện, g=lịch, h=hình */
+const B={
+ 'Nhắc Con':['h','Giờ xem của con','🌅','Sắp hết giờ rồi',['Học bài','Đi ngủ']],
+ 'Thực đơn cả nhà':['l','Thực đơn tuần',['Canh rau ngót','Cá kho','Đậu luộc','Cam, ổi']],
+ 'Thư viện tiếng Anh':['h','Library','📚','The little cat',['Nghe','Tự đọc']],
+ 'Tàu tiếng Anh Minh Châu':['h','Tàu tiếng Anh','🚂','Hello!',['Nghe','Nói']],
+ 'Đảo Toán':['q','Đảo Toán 🏝️','8 + 5',['12','13','14','15'],1],
+ 'Minh Châu ôn thi kì 1':['q','Điền chữ','…à con',['g','gh','ng','ngh'],0],
+ 'Lớp học AI của Bé':['c','Gia sư AI',['Vẽ con mèo đội mũ nhé!','🐱🎩 Xong rồi nè!','Thêm cái nơ đỏ']],
+ 'Bé làm quen AI':['h','Robot Bíp','🤖','Chào bạn nhỏ!',['Học','Chơi']],
+ 'Xem video, trồng hoa hướng dương':['h','Trồng hoa','🌻','Bước 1: Gieo hạt',['Xem','Làm']],
+ 'Minh Ngọc ôn thi':['l','Ôn học kì 1',['Toán','Tiếng Việt','Tiếng Anh','Thi thử']],
+ 'Tiếng Anh lớp 3':['q','English 3','🍎',['apple','pear','ball','book'],0],
+ 'Lượm đưa thư':['h','Lượm đưa thư','✉️','Đưa thư thôi!',['Chơi','Học']],
+ 'Tiếng Việt lớp 1':['q','Ghép vần','b + a',['ba','bo','be','bi'],0],
+ 'Toán Minh Châu':['q','Toán lớp 1','3 + 4',['6','7','8','9'],1],
+ 'Ôn Tin học lớp 3':['q','Tin học 3','🖱️',['Chuột','Loa','Phím','Màn'],0],
+ 'Khôi Nguyên ôn thi':['l','Ôn cuối kỳ',['Ôn bài','Làm đề','Sửa câu sai','Thi thử']],
+ 'Ôn Công nghệ lớp 3':['q','Công nghệ 3','💡',['Đèn','Quạt','Tivi','Đài'],0],
+ 'Diệu An học được gì':['l','Hôm nay con học',['Đọc truyện','Tập viết','Vẽ tranh','Giúp mẹ']],
+ 'Giao việc AutoSpaPro':['l','Việc hôm nay',['Nhận xe','Rửa xe','Kiểm tra','Giao xe']],
+ 'AutoK – Định giá xưởng':['r','Định giá',['Vật tư','Nhân công','Chi phí','Giá bán']],
+ 'Theo dõi chăm sóc khách hàng AutoK':['r','Sổ khách',['Rửa xe','Nội thất','Phim 3M','PPF']],
+ 'Chấm công Autospapro':['g','Chấm công','Đã vào ca'],
+ 'AutoSpaPro – Việc mỗi ngày':['l','Mỗi ngày',['Mở xưởng','Dọn khu rửa','Soạn đồ nghề','Chốt sổ']],
+ 'Giá đông lạnh':['r','❄️ Bảng giá',['Thịt','Cá','Tôm','Rau củ']],
+ 'So sánh báo giá đông lạnh':['r','So sánh giá',['Nhà cung cấp A','Nhà cung cấp B','Nhà cung cấp C']],
+ 'Tiếng Trung mỗi ngày':['f','HSK 1','你好','nǐ hǎo','Xin chào'],
+ 'Hường OPIc AI – Speaking Academy':['f','OPIc AI','🎙️','자기소개','Đang ghi âm…'],
+ 'Đọc Theo':['f','Đọc Theo','천천히','cheoncheonhi','Chậm rãi'],
+ 'Chào & giới thiệu bản thân':['c','Chào hỏi',['안녕하세요!','반갑습니다.','저는 흐엉입니다.']],
+ 'Phỏng vấn công ty Hàn':['c','면접',['자기소개를 해 주세요.','네, 안녕하세요.','지원 동기는요?']],
+ 'Tiếng Hàn đi làm':['c','회사 한국어',['회의가 있어요.','네, 알겠습니다.','수고하셨습니다.']],
+ 'Học tiếng Hàn (bản chạm)':['f','Hangul','가','ga','Chạm để lật'],
+ 'Đường công danh':['h','Đường công danh','🔮','Vận theo tuổi',['Nghề','Vận']],
+ 'Học mỗi ngày':['l','Hôm nay',['Đọc sách','Shadowing Hàn','Shadowing Anh','OPIc']],
+ 'E-Learning':['h','E-Learning','🎓','Khóa học AI',['Học','Điểm']],
+ 'Agent toàn năng':['c','Tổng đài',['Sửa giúp chị app toán','Đã chuyển đúng ô chat ✓','Cảm ơn em']],
+ 'Bộ câu lệnh xây hệ thống với Claude':['l','Bộ câu lệnh',['Mục tiêu','Bối cảnh','Quy trình','Kiểm tra']],
+ 'Bảng phân loại câu lệnh':['r','Phân loại',['Viết','Phân tích','Làm app','Học tập']],
+ 'Kho ý tưởng app':['h','Ý tưởng','💡','Làm app gì tiếp?',['Ghi','Chọn']],
+ 'Quản lý câu lệnh hàng ngày':['l','Câu lệnh',['Viết email','Tóm tắt','Dịch','Lên lịch']],
+ 'Cẩm nang làm chủ Claude cho người đi làm':['h','Cẩm nang','📖','Dùng Claude đi làm',['Đọc','Thử']],
+ 'SUHAGO Academy':['h','SUHAGO Academy','🏅','Xem truyện, học',['Học','Cam kết']],
+ 'Bài kiểm tra Dược sĩ Marketing':['q','Bài kiểm tra','💊',['A','B','C','D'],2],
+ 'Học Văn hóa SUHAGO':['h','Văn hóa','🤝','6 giá trị cốt lõi',['Lật thẻ','Làm bài']],
+ 'Lịch Phòng Đào Tạo':['g','Lịch phòng','Lớp tiếng Hàn'],
+ 'Tính lương Gross Net 2026':['r','Gross ⇄ Net',['Lương Gross','Bảo hiểm','Thuế TNCN','Lương Net']],
+ 'Đào tạo ngày đầu':['l','Ngày đầu tiên',['Chào mừng','Nội quy','An toàn','Nhận việc']],
+ 'Bài 1 An toàn lao động':['h','An toàn','🦺','Mặc đồ bảo hộ',['Học','Làm bài']],
+ 'Kỹ năng xử lý tình huống an toàn lao động':['q','Tình huống','⚠️',['Dừng','Báo','Chạy','Bỏ qua'],0]
+};
+const bia=(p,g)=>{
+ const b=B[p[0]]||['l',p[0],p[2].split(/[:,.;]/).map(x=>x.trim()).filter(Boolean).slice(0,4)],[k,t,x,y,z]=b,e=esc;
+ const lon=v=>`<div class="big${[...v].length>4?' chu':''}">${e(v)}</div>`;
+ const hai=(a,d)=>`<div class="h2">${a.map((o,i)=>`<div class="o${i===d?' d':''}">${e(o)}</div>`).join('')}</div>`;
+ const W=[90,65,78,50];
+ const than={
+  q:()=>lon(x)+hai(y,z),
+  l:()=>x.map((o,i)=>`<div class="v${i<2?' d':''}">${e(o)}</div>`).join(''),
+  r:()=>x.map((o,i)=>`<div class="r" style="--w:${W[i%4]}%">${e(o)}</div>`).join(''),
+  f:()=>lon(x)+`<div class="cap">${e(y)}</div><div class="o d" style="text-align:center">${e(z)}</div>`,
+  c:()=>x.map((o,i)=>`<div class="m${i%2?' d':''}">${e(o)}</div>`).join(''),
+  g:()=>`<div class="lg">${Array.from({length:20},(_,i)=>`<u${[1,3,6,8,12].includes(i)?' class="d"':''}></u>`).join('')}</div><div class="o d">${e(x)}</div>`,
+  h:()=>`<div class="hinh">${x}</div><div class="cap">${e(y)}</div>`+hai(z,0)
+ }[k]();
+ return `<div class="cover" style="--c:${g[1]}" aria-hidden="true"><div class="cv-t"><i>${e(g[0])}</i><b${p[0].length>24?' class="dai"':''}>${e(p[0])}</b></div><div class="may"><div class="th">${e(t)}</div><div class="tb">${than}</div></div></div>`};
 let cur='all';
 const chips=()=>{$('chips').innerHTML=[['all','Tất cả',P.length],...Object.entries(G).map(([k,v])=>[k,v[0],P.filter(p=>p[1]===k).length])]
  .map(([k,n,c])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${esc(n)}<span>${c}</span></button>`).join('')};
 const draw=()=>{const q=$('q').value.trim().toLowerCase();
  const L=P.filter(p=>(cur==='all'||p[1]===cur)&&(!q||(p[0]+' '+p[2]).toLowerCase().includes(q)));
  $('grid').innerHTML=L.length?L.map(p=>{const g=G[p[1]];return `<a class="card" href="${L2(p[3])}" target="_blank" rel="noopener">
-  <div class="cover" style="background:linear-gradient(135deg,${g[1]},${g[1]}99)"><span class="gl">${esc(g[0])}</span><svg viewBox="0 0 64 64" aria-hidden="true">${IC[p[1]]||IC.ai}</svg></div>
+  ${bia(p,g)}
   <h3>${esc(p[0])}</h3><span class="st ${p[5]==='xong'?'xong':'dang'}">${p[5]==='xong'?'✓ Đã hoàn thành':'Đang hoàn thiện'}</span><p>${esc(p[2])}</p>
   <div class="meta"><span>Cập nhật ${fd(p[4])}</span><span class="go">Dùng thử ↗</span></div></a>`}).join('')
   :'<div class="empty">Chưa có app nào khớp. Thử từ khác nhé.</div>'};
